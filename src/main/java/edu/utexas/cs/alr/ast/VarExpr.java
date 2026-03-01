@@ -42,6 +42,6 @@ public class VarExpr extends Expr
     @Override
     protected void prettyPrint(StringBuilder b, String indent)
     {
-        b.append("x").append(id);
+        b.append(indent + "x").append(id);
     }
 }

@@ -1,49 +1,38 @@
 grammar Expr;
 
-expr
-    : atom
-    | sexpr
+formula
+    : formula COMMA lequals
+    | formula COMMA lnequals
+    | lnequals
+    | lequals
     ;
 
-atom
-    : VAR
+
+obj
+    : FUNC LPAR objlist RPAR
+    | VAR
     ;
 
-sexpr
-    : lneg
-    | lor
-    | land
-    | limpl
-    | lequiv
-    | parexpr
+lequals
+    : LPAR  obj EQUALS obj RPAR
     ;
 
-lneg
-    : LPAR LNEG expr RPAR
+lnequals
+    : LPAR  obj NEQUALS obj RPAR
     ;
 
-lor
-    : LPAR LOR expr expr RPAR
+objlist
+    : obj COMMA objlist
+    | obj
     ;
 
-land
-    : LPAR LAND expr expr RPAR
-    ;
-
-limpl
-    : LPAR IMPL expr expr RPAR
-    ;
-
-lequiv
-    : LPAR EQUIV expr expr RPAR
-    ;
-
-parexpr
-    : LPAR expr RPAR
-    ;
 
 VAR
     : 'x' ('1' .. '9')('0' .. '9')*
+    ;
+
+FUNC
+    : 'f' ('1' .. '9')('0'..'9')*
     ;
 
 LPAR
@@ -54,24 +43,16 @@ RPAR
     : ')'
     ;
 
-LNEG
-    : 'not'
+COMMA
+    : ','
     ;
 
-LOR
-    : 'or'
+EQUALS
+    : '='
     ;
 
-LAND
-    : 'and'
-    ;
-
-IMPL
-    : 'impl'
-    ;
-
-EQUIV
-    : 'equiv'
+NEQUALS
+    : '!='
     ;
 
 WS

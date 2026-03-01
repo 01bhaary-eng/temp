@@ -8,93 +8,53 @@ import org.antlr.v4.runtime.tree.ParseTreeListener;
  */
 public interface ExprListener extends ParseTreeListener {
 	/**
-	 * Enter a parse tree produced by {@link ExprParser#expr}.
+	 * Enter a parse tree produced by {@link ExprParser#formula}.
 	 * @param ctx the parse tree
 	 */
-	void enterExpr(ExprParser.ExprContext ctx);
+	void enterFormula(ExprParser.FormulaContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link ExprParser#expr}.
+	 * Exit a parse tree produced by {@link ExprParser#formula}.
 	 * @param ctx the parse tree
 	 */
-	void exitExpr(ExprParser.ExprContext ctx);
+	void exitFormula(ExprParser.FormulaContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link ExprParser#atom}.
+	 * Enter a parse tree produced by {@link ExprParser#obj}.
 	 * @param ctx the parse tree
 	 */
-	void enterAtom(ExprParser.AtomContext ctx);
+	void enterObj(ExprParser.ObjContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link ExprParser#atom}.
+	 * Exit a parse tree produced by {@link ExprParser#obj}.
 	 * @param ctx the parse tree
 	 */
-	void exitAtom(ExprParser.AtomContext ctx);
+	void exitObj(ExprParser.ObjContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link ExprParser#sexpr}.
+	 * Enter a parse tree produced by {@link ExprParser#lequals}.
 	 * @param ctx the parse tree
 	 */
-	void enterSexpr(ExprParser.SexprContext ctx);
+	void enterLequals(ExprParser.LequalsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link ExprParser#sexpr}.
+	 * Exit a parse tree produced by {@link ExprParser#lequals}.
 	 * @param ctx the parse tree
 	 */
-	void exitSexpr(ExprParser.SexprContext ctx);
+	void exitLequals(ExprParser.LequalsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link ExprParser#lneg}.
+	 * Enter a parse tree produced by {@link ExprParser#lnequals}.
 	 * @param ctx the parse tree
 	 */
-	void enterLneg(ExprParser.LnegContext ctx);
+	void enterLnequals(ExprParser.LnequalsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link ExprParser#lneg}.
+	 * Exit a parse tree produced by {@link ExprParser#lnequals}.
 	 * @param ctx the parse tree
 	 */
-	void exitLneg(ExprParser.LnegContext ctx);
+	void exitLnequals(ExprParser.LnequalsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link ExprParser#lor}.
+	 * Enter a parse tree produced by {@link ExprParser#objlist}.
 	 * @param ctx the parse tree
 	 */
-	void enterLor(ExprParser.LorContext ctx);
+	void enterObjlist(ExprParser.ObjlistContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link ExprParser#lor}.
+	 * Exit a parse tree produced by {@link ExprParser#objlist}.
 	 * @param ctx the parse tree
 	 */
-	void exitLor(ExprParser.LorContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link ExprParser#land}.
-	 * @param ctx the parse tree
-	 */
-	void enterLand(ExprParser.LandContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ExprParser#land}.
-	 * @param ctx the parse tree
-	 */
-	void exitLand(ExprParser.LandContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link ExprParser#limpl}.
-	 * @param ctx the parse tree
-	 */
-	void enterLimpl(ExprParser.LimplContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ExprParser#limpl}.
-	 * @param ctx the parse tree
-	 */
-	void exitLimpl(ExprParser.LimplContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link ExprParser#lequiv}.
-	 * @param ctx the parse tree
-	 */
-	void enterLequiv(ExprParser.LequivContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ExprParser#lequiv}.
-	 * @param ctx the parse tree
-	 */
-	void exitLequiv(ExprParser.LequivContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link ExprParser#parexpr}.
-	 * @param ctx the parse tree
-	 */
-	void enterParexpr(ExprParser.ParexprContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link ExprParser#parexpr}.
-	 * @param ctx the parse tree
-	 */
-	void exitParexpr(ExprParser.ParexprContext ctx);
+	void exitObjlist(ExprParser.ObjlistContext ctx);
 }

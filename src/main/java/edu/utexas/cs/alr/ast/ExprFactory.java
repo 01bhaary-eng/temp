@@ -1,5 +1,6 @@
 package edu.utexas.cs.alr.ast;
 
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ExprFactory
@@ -13,38 +14,31 @@ public class ExprFactory
         return (VarExpr) cache.get(v);
     }
 
-    public static NegExpr mkNEG(Expr e)
+    public static FappExpr mkFAPP(long id, List<Expr> args)
     {
-        NegExpr neg = new NegExpr(e);
-        cache.putIfAbsent(neg, neg);
-        return (NegExpr) cache.get(neg);
+        FappExpr f = new FappExpr(id, args);
+        cache.putIfAbsent(f, f);
+        return (FappExpr) cache.get(f);
     }
 
-    public static AndExpr mkAND(Expr left, Expr right)
+    public static ArgExpr mkArgs(List<Expr> args)
     {
-        AndExpr and = new AndExpr(left, right);
-        cache.putIfAbsent(and, and);
-        return (AndExpr) cache.get(and);
+        ArgExpr arg = new ArgExpr(args);
+        cache.putIfAbsent(arg, arg);
+        return (ArgExpr) cache.get(arg);
     }
 
-    public static OrExpr mkOR(Expr left, Expr right)
+    public static EqExpr mkEq(Expr left, Expr right)
     {
-        OrExpr or = new OrExpr(left, right);
-        cache.putIfAbsent(or, or);
-        return (OrExpr) cache.get(or);
+        EqExpr eq = new EqExpr(left, right);
+        cache.putIfAbsent(eq, eq);
+        return (EqExpr) cache.get(eq);
     }
 
-    public static ImplExpr mkIMPL(Expr antecedent, Expr consequent)
+    public static NeqExpr mkNeq(Expr left, Expr right)
     {
-        ImplExpr impl = new ImplExpr(antecedent, consequent);
-        cache.putIfAbsent(impl, impl);
-        return (ImplExpr) cache.get(impl);
-    }
-
-    public static EquivExpr mkEQUIV(Expr left, Expr right)
-    {
-        EquivExpr equiv = new EquivExpr(left, right);
-        cache.putIfAbsent(equiv, equiv);
-        return (EquivExpr) cache.get(equiv);
+        NeqExpr eq = new NeqExpr(left, right);
+        cache.putIfAbsent(eq, eq);
+        return (NeqExpr) cache.get(eq);
     }
 }

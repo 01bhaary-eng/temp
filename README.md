@@ -1,8 +1,8 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/0MunnS_j)
-# CDCL SAT solver.
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/AM8JLING)
+# Congruence Closure Decision Procedure.
 
 This repository contains the framework you must extend to solve
-Programming Assignment 1. In the following sections, we describe how you can build
+Programming Assignment 2. In the following sections, we describe how you can build
 and extend the framework. We present commands for UNIX-based
 systems. However, these commands are simple enough, and it shouldn't
 be hard to port them to other platforms.
@@ -24,7 +24,7 @@ $ mvn package
 ```
 
 This will create a JAR named
-`pa1-1.0-SNAPSHOT-jar-with-dependencies.jar` under directory `target`.
+`pa2-1.0-SNAPSHOT-jar-with-dependencies.jar` under directory `target`.
 
 
 ### Running the Project.
@@ -32,7 +32,7 @@ This will create a JAR named
 To run the project simply run the following command:
 
 ```
-$ java -cp target/pa1-1.0-SNAPSHOT-jar-with-dependencies.jar <fully qualified name of Main class>
+$ java -cp target/pa2-1.0-SNAPSHOT-jar-with-dependencies.jar <fully qualified name of Main class>
 ```
 
 The program accepts the formula through the standard input. If you are 
@@ -41,31 +41,42 @@ type EOF (Ctrl+d in UNIX systems). The easiest way would be to redirect
 the input from a file to the application, like the following:
 
 ```
-$ java -cp target/pa1-1.0-SNAPSHOT-jar-with-dependencies.jar edu.utexas.cs.alr.SATDriver < <path to input file>
+$ java -cp target/pa2-1.0-SNAPSHOT-jar-with-dependencies.jar <fully qualified name of Main class> < <path to input file>
 ```
 
-`edu.utexas.cs.alr.SATDriver` is the main class for this programming
-assignment. It invokes method `SatUtils.checkSAT` and it prints either `SAT`
-or `UNSAT` depending on the return value of the `checkSAT`.
+The JAR contains two main classes:
 
-By default, invoking the tool with this class is going
+1. `edu.utexas.cs.alr.CCDriver`: This is the main class for the first
+part of the assignment. It invokes the method `ExprUtils.checkSAT` which should run
+your implementation of the Congurence Closure algorithm outlined in class.
+
+2. `edu.utexas.cs.alr.CCInjectiveDriver`: This is the main class for the second
+part of the assignment. It invokes method `ExprUtils.checkSATInjective` which should run
+the variation of the congruence closure algorithm under the assumption that
+the functions are injective.
+
+By default, invoking the tool with any of the above classes is going
 to throw an `UnsupportedOperationException` with the message
-"implement this". To complete this programming assignment, 
-you must implement the body of `SatUtil.checkSat` that throws this type of exception.
+"implement this". To solve this problem set, you must implement the
+body of all methods that throw this type of exceptions.
 
 ### Input Format.
 
-The program accepts propositional formulas in prefix format. For
-instance, the input `(impl x1 (not x2))` represents the propositional
-formula `x1 -> not x2`. Propositional variables are of the form `xN`,
+The program accepts formulas with the following syntactic constraints. 
+
+* Formulas are conjunctions of literals
+* Literals are applications of equality predicates
+* The only predicates allowed are equality predicates.
+* Terms can be variables or function applications
+* Function applications must take at least 1 argument
+ 
+The input formulas expect equality predicates and functions to be in infix format e.g `(f1(x1, x2) = x2)` or
+ `(f1(x2, x1) != x4)`. Function constants are of the form `fN` and variables are of the form `xN`,
 where N is a positive integer (i.e., `N > 0`). The BNF grammar for the
 input format can be found in
 `src/main/antlr4/edu/utexas/cs/alr/parser/Expr.g4`. You can find some
 sample input formulas under directory
-`resources/sample-inputs`. Furthermore, directory
-`resources/test-cases` contains several test cases you can use to test
-your implementation. Directory `sat` contains statisfiable formulas,
-whereas directory `unsat` contains unsatisfiable formulas.
+`resources/sample-inputs`. 
 
 ## Framework Outline.
 
@@ -76,74 +87,3 @@ framework (as also mentioned above). You can generally create any
 additional classes you need for implementing the required
 functionality. But you **cannot** modify the main classes (mentioned
 above) and use any libraries except for Java's standard library.
-
-### Performing Tseitin's Transformation.
-
-Package `edu.utexas.cs.alr.util.ExprUtils` contains an implementation of
-Tseitin's transformation. This is already wired up for you in `edu.utexas.cs.alr.SatDriver`.
-
-### The Implication Graph.
-
-A critical step towards implementing the CDCL algorithm is to
-design and implement an implication graph. This is a key part
-of the assignment and so we provide some general guidelines.
-In general, your implication graph should be able to:
-
-* track a set of root nodes.
-* track the current decision level.
-* track the decision level at each node.
-* track the clause associated with each edge.
-* track unique implication points.
-* etc.
-
-### Creating and manipulating expressions.
-
-You should not have to use any of the information in this section
-as the required infrastructure is already implemented. This is 
-included merely as a reference.
-
-Package `edu.utexas.cs.alr.ast` contains classes that describe
-ASTs for propositional formulas. Every class is a subtype of
-`edu.utexas.cs.alr.ast.Expr`. The base class contains a single
-abstract method called `getKind`, which returns the type of the
-expression (e.g., OR, AND, IMPL, etc.).
-
-To create an AST node you must use class
-`edu.utexas.cs.alr.ast.ExprFactory`. This class provides one
-static method for each type of node. For example, the following
-code snippet creates an AST for expression `(and x1 (not x2))`.
-
-```
-import edu.utexas.cs.alr.ast.*;
-
-...
-
-VarExpr x1 = ExprFactory.mkVAR(1),
-        x2 = ExprFactory.mkVAR(2);
-NegExpr notX2 = ExprFactory.mkNEG(x2);
-AndExpr and = ExprFactory.mkAND(x1, notX2);
-```
-
-This factory class memorizes all the expressions it creates and always returns
-the same expression for syntactically equivalent propositional formulas. That is,
-if you invoke a static method with the same arguments multiple types, the return
-value is always going to be the first expression the factory returned. For example,
-consider the following code snippet:
-
-```
-import edu.utexas.cs.alr.ast.*;
-
-...
-
-VarExpr x1 = ExprFactory.mkVAR(1),
-        x2 = ExprFactory.mkVAR(2);
-
-AndExpr and1 = ExprFactory.mkAND(x1, x2),
-        and2 = ExprFactory.mkAND(x1, x2);
-
-assert and1 == and2; // This assertion holds
-```
-
-The assertion above is guaranteed to hold. That means, in case you want to check whether two
-`Expr` objects are syntactically equivalent, you just need to compare them with Java's
-`==` operator.

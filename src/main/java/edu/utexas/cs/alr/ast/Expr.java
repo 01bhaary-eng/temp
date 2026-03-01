@@ -5,11 +5,9 @@ public abstract class Expr
     public enum ExprKind
     {
         VAR,
-        NEG,
-        AND,
-        OR,
-        IMPL,
-        EQUIV
+        EQ,
+        NEQ,
+        FAPP,
     }
 
     protected abstract void prettyPrint(StringBuilder b, String indent);
